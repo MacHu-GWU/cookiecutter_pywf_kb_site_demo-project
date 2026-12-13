@@ -25,7 +25,7 @@
 #   KB_PAGES_PROJECT       variable: the Cloudflare Pages project name
 # ==============================================================================
 
-name: Deploy Docs
+name: DeployDocs
 
 on:
   push:

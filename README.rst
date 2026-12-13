@@ -1,18 +1,6 @@
 
 .. image:: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/actions/workflows/main.yml/badge.svg
-    :target: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/actions?query=workflow:CI
-
-.. image:: https://codecov.io/gh/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/branch/main/graph/badge.svg
-    :target: https://codecov.io/gh/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project
-
-.. image:: https://img.shields.io/pypi/v/cookiecutter-pywf-kb-site-demo.svg
-    :target: https://pypi.python.org/pypi/cookiecutter-pywf-kb-site-demo
-
-.. image:: https://img.shields.io/pypi/l/cookiecutter-pywf-kb-site-demo.svg
-    :target: https://pypi.python.org/pypi/cookiecutter-pywf-kb-site-demo
-
-.. image:: https://img.shields.io/pypi/pyversions/cookiecutter-pywf-kb-site-demo.svg
-    :target: https://pypi.python.org/pypi/cookiecutter-pywf-kb-site-demo
+    :target: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/actions?query=workflow:DeployDocs
 
 .. image:: https://img.shields.io/badge/✍️_Release_History!--None.svg?style=social&logo=github
     :target: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/blob/main/release-history.rst
@@ -47,21 +35,3 @@ Welcome to ``cookiecutter_pywf_kb_site_demo`` Documentation
     :target: https://kb-demo.sanhe.me/
 
 A knowledge base site: Sphinx + furo + MyST Markdown + MyST-NB notebooks, one folder per document, documents linked by a stable random ``doc_id``, plain-text sources and ``llms.txt`` for AI agents, Pagefind search, deployed to Cloudflare Pages by GitHub Actions. The site: https://kb-demo.sanhe.me/
-
-
-.. _install:
-
-Install
-------------------------------------------------------------------------------
-
-``cookiecutter_pywf_kb_site_demo`` is released on PyPI, so all you need is to:
-
-.. code-block:: console
-
-    $ pip install cookiecutter-pywf-kb-site-demo
-
-To upgrade to latest version:
-
-.. code-block:: console
-
-    $ pip install --upgrade cookiecutter-pywf-kb-site-demo
