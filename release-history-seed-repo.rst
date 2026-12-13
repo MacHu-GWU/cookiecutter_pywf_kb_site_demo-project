@@ -18,6 +18,19 @@ x.y.z (Backlog)
 **Miscellaneous**
 
 
+1.1.0 (2026-12-13)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+**Features and Improvements**
+
+- **Three site values:** a new ``KB_PAGES_PROJECT`` in ``mise.toml`` names the Cloudflare Pages project, so the site's hostname (``KB_SUBDOMAIN``) no longer has to be the project name; ``deploy-doc.sh`` deploys to ``KB_PAGES_PROJECT``, the deploy workflow reads it as a GitHub Actions variable, and ``mise run setup-cloudflare-secrets`` copies it there with the other two
+- ``deploy-doc.sh`` stops with a clear error when ``KB_DOMAIN`` is ``pages.dev`` and ``KB_SUBDOMAIN`` differs from ``KB_PAGES_PROJECT``, since the site URL would then point to the wrong address
+
+**Miscellaneous**
+
+- The ``blog-write-migrate-from-confluence`` skill is removed, from ``.claude/skills/`` and ``.agents/skills/``; a pasted Confluence page is collected by ``blog-intake`` as ``source_type: "confluence"`` and written up with ``blog-write``
+- The demo site moves to ``https://kb-demo.sanhe.me``
+
+
 1.0.0 (2026-11-22)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 First release. The seed starts from the pywf open-source Python library template and replaces its Read the Docs documentation with a knowledge base site, ported from a working knowledge base. This section describes everything a project generated from this seed gets.
