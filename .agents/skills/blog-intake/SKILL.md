@@ -55,7 +55,7 @@ python3 .agents/skills/blog-intake/scripts/vtt_to_text.py --path "<临时目录>
 
 **作者直接丢过来的文件.** 原文件复制进 `resources/`, 按 `05-resources.md` 改成英文文件名, 旁边配一个同名的 `.md`. PDF 或 Word 用 `uvx --from "markitdown[all]" markitdown "<文件>"` 转出正文.
 
-**作者贴过来的文字.** 原样写进 `.md` 正文. 是 Confluence 页面而且作者想把它改成一篇文章, 告诉作者用 `blog-write-migrate-from-confluence` 一次做完; 作者只想先收着, 就按 `source_type: "confluence"` 收.
+**作者贴过来的文字.** 原样写进 `.md` 正文. 是 Confluence 页面的, 按 `source_type: "confluence"` 收.
 
 ## 3. 落盘
 

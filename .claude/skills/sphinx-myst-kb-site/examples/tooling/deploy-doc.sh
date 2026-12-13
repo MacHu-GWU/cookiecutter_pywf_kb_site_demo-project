@@ -5,9 +5,10 @@
 # .github/workflows/deploy-doc.yml. Run from the repo root after the build:
 # sh .mise/tasks/deploy-doc.sh
 #
-# Needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and KB_SUBDOMAIN, which
-# also names the Cloudflare Pages project (mise.toml [env] locally, GitHub
-# Actions secrets and variables in CI).
+# Needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and KB_PAGES_PROJECT, the
+# Cloudflare Pages project name (mise.toml [env] locally, GitHub Actions
+# secrets and variables in CI). With KB_DOMAIN = "pages.dev" the site is
+# https://<KB_PAGES_PROJECT>.pages.dev, so KB_SUBDOMAIN must equal it.
 #
 # Not executable on purpose: mise would turn an executable file in .mise/tasks/
 # into a file task of the same name.
@@ -16,8 +17,14 @@ set -eu
 
 : "${CLOUDFLARE_API_TOKEN:?CLOUDFLARE_API_TOKEN is not set}"
 : "${CLOUDFLARE_ACCOUNT_ID:?CLOUDFLARE_ACCOUNT_ID is not set}"
+: "${KB_DOMAIN:?KB_DOMAIN is not set}"
 : "${KB_SUBDOMAIN:?KB_SUBDOMAIN is not set}"
-KB_CF_PAGES_PROJECT="${KB_SUBDOMAIN}"
+: "${KB_PAGES_PROJECT:?KB_PAGES_PROJECT is not set}"
+KB_CF_PAGES_PROJECT="${KB_PAGES_PROJECT}"
+if [ "${KB_DOMAIN}" = "pages.dev" ] && [ "${KB_SUBDOMAIN}" != "${KB_PAGES_PROJECT}" ]; then
+    echo "KB_DOMAIN is pages.dev, so KB_SUBDOMAIN (${KB_SUBDOMAIN}) must equal KB_PAGES_PROJECT (${KB_PAGES_PROJECT})" >&2
+    exit 1
+fi
 
 # The version pinned in package-lock.json, the same locally and in CI.
 wrangler() {

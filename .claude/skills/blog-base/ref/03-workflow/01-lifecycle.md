@@ -16,9 +16,6 @@
   ├─ blog-add-images  配图   ─→ cover.jpeg, img/ (只在作者要求时; 生图只在 Antigravity)
   │
   └─ 收工检查 (09-checklist.md) ─→ 作者 commit, push 到 main 自动部署
-
-捷径: 从 Confluence 迁移
-  └─ blog-write-migrate-from-confluence ─→ 一次做完 intake (原稿) + plan (问背景) + write (改写)
 ```
 
 kb 没有 `blog-ship`: 没有草稿区, 没有定稿挪目录, 没有回填地址. 写完, 过了检查清单, 作者 commit 就上线.
@@ -33,7 +30,6 @@ kb 没有 `blog-ship`: 没有草稿区, 没有定稿挪目录, 没有回填地�
 | 收素材 | `blog-intake` | 作者给的链接或文件 | `resources/*.md` | 每份素材 frontmatter 齐全 |
 | 理想法 | `blog-plan` | `resources/`, `plan.md` | `plan.md` | `背景`, `核心观点`, `要讲的点` 有内容 |
 | 写正文 | `blog-write` | `plan.md`, `resources/`, 已有的正文 | `README.md` 正文, `description`, `tags`, `updated_at` | 作者认可, 检查清单过了 |
-| 迁移 | `blog-write-migrate-from-confluence` | Confluence 原稿, 作者的回答 | `resources/confluence-*.md`, `plan.md`, `README.md` | 同 "写正文" |
 | 配图 | `blog-add-images` | `README.md` | 图片, sidecar, `README.md` 里的图片行 | 图都嵌好, 压缩过 |
 
 ---

@@ -26,7 +26,6 @@ A knowledge base site: Sphinx + furo + MyST Markdown + MyST-NB, Pagefind search,
 | Collect sources for a knowledge base document | `blog-intake` |
 | Plan a knowledge base document | `blog-plan` |
 | Write or rewrite a knowledge base document | `blog-write` |
-| Migrate a Confluence page into the knowledge base | `blog-write-migrate-from-confluence` |
 | Add images to a knowledge base document | `blog-add-images` |
 | Writing spec, or not sure which `blog-*` skill | `blog-base` |
 | Write or polish in the author's style | `sanhe-blog-language-style` |

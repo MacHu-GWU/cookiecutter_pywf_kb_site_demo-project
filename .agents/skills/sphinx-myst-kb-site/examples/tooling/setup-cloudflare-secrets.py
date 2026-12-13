@@ -11,7 +11,8 @@ from the secret store):
 - CLOUDFLARE_API_TOKEN: Cloudflare user API token (Cloudflare Pages: Edit)
 - CLOUDFLARE_ACCOUNT_ID: the Cloudflare account the token deploys to
 - KB_DOMAIN, KB_SUBDOMAIN: the site is https://<KB_SUBDOMAIN>.<KB_DOMAIN>;
-  plain values, so they become variables (readable in the logs), not secrets
+  KB_PAGES_PROJECT: the Cloudflare Pages project name; plain values, so they
+  become variables (readable in the logs), not secrets
 - GITHUB_TOKEN: GitHub token allowed to write the repository's secrets
 
 Idempotent: every run creates or updates the secrets and variables. Secret
@@ -46,6 +47,7 @@ SECRETS = {
 VARIABLES = {
     "KB_DOMAIN": "KB_DOMAIN",
     "KB_SUBDOMAIN": "KB_SUBDOMAIN",
+    "KB_PAGES_PROJECT": "KB_PAGES_PROJECT",
 }
 
 

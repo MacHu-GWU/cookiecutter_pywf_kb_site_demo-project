@@ -30,7 +30,6 @@ SKILLS = [
     "blog-intake",
     "blog-plan",
     "blog-write",
-    "blog-write-migrate-from-confluence",
     "blog-add-images",
     "sphinx-myst-kb-site",
     "sphinx-myst-kb-query",

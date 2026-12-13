@@ -1,7 +1,7 @@
 # The docs part of a site's mise.toml: merge these [env], [tools] and [tasks]
 # entries into the project's own file. `inst` (uv sync) is the project's
 # usual install task. mise.toml is the single source of truth for the site's
-# values (KB_DOMAIN, KB_SUBDOMAIN); `mise run setup-cloudflare-secrets` copies
+# values (KB_DOMAIN, KB_SUBDOMAIN, KB_PAGES_PROJECT); `mise run setup-cloudflare-secrets` copies
 # them to GitHub Actions variables, since CI runs without mise
 # (references/gotchas.md#no-mise-in-ci).
 
@@ -15,11 +15,14 @@ KB_DOCS_PORT = "48761"
 CLOUDFLARE_ACCOUNT_ID = "{{ env.CLOUDFLARE_ACCOUNT_ID | default(value=exec(command='<print the account id> || true')) }}"
 CLOUDFLARE_API_TOKEN = "{{ env.CLOUDFLARE_API_TOKEN | default(value=exec(command='<print the token> || true')) }}"
 # The site lives at https://<KB_SUBDOMAIN>.<KB_DOMAIN>; the scripts build that
-# URL (conf.py, build-doc.sh), and KB_SUBDOMAIN also names the Cloudflare Pages
-# project (deploy-doc.sh). KB_DOMAIN is a zone on Cloudflare, in the account
-# above; "pages.dev" means no custom domain (https://<KB_SUBDOMAIN>.pages.dev).
+# URL (conf.py, build-doc.sh). KB_DOMAIN is a zone on Cloudflare, in the account
+# above; "pages.dev" means no custom domain (https://<KB_SUBDOMAIN>.pages.dev,
+# and then KB_SUBDOMAIN must equal KB_PAGES_PROJECT).
 KB_DOMAIN = "example.com"
-KB_SUBDOMAIN = "my-kb"
+KB_SUBDOMAIN = "kb"
+# The Cloudflare Pages project (deploy-doc.sh creates it on the first deploy);
+# its default address is https://<KB_PAGES_PROJECT>.pages.dev.
+KB_PAGES_PROJECT = "example-com-kb"
 # The skill's stdlib-only scripts, called in place (build-doc.sh has the same default).
 KB_SCRIPTS = ".agents/skills/sphinx-myst-kb-site/scripts"
 
@@ -56,7 +59,7 @@ depends = ["build-doc"]
 run = "sh .mise/tasks/deploy-doc.sh" # shared with .github/workflows/deploy-doc.yml
 
 [tasks.setup-cloudflare-secrets]
-description = "Set the GitHub Actions secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and variables KB_DOMAIN, KB_SUBDOMAIN (idempotent)"
+description = "Set the GitHub Actions secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and variables KB_DOMAIN, KB_SUBDOMAIN, KB_PAGES_PROJECT (idempotent)"
 depends = ["inst"]
 run = ".venv/bin/python .mise/tasks/setup-cloudflare-secrets.py"
 

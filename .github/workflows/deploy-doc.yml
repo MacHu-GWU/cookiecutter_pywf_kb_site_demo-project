@@ -21,7 +21,8 @@
 #   CLOUDFLARE_API_TOKEN   Cloudflare user API token, permission Cloudflare Pages: Edit
 #   CLOUDFLARE_ACCOUNT_ID  Cloudflare account the token deploys to
 #   KB_DOMAIN              variable: the site is https://<KB_SUBDOMAIN>.<KB_DOMAIN>
-#   KB_SUBDOMAIN           variable: also the Cloudflare Pages project name
+#   KB_SUBDOMAIN           variable
+#   KB_PAGES_PROJECT       variable: the Cloudflare Pages project name
 # ==============================================================================
 
 name: Deploy Docs
@@ -44,6 +45,7 @@ env:
   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   KB_DOMAIN: ${{ vars.KB_DOMAIN }}
   KB_SUBDOMAIN: ${{ vars.KB_SUBDOMAIN }}
+  KB_PAGES_PROJECT: ${{ vars.KB_PAGES_PROJECT }}
 
 jobs:
   deploy-doc:
@@ -58,8 +60,8 @@ jobs:
 
       - name: Check Cloudflare secrets and site variables
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$KB_DOMAIN" ] || [ -z "$KB_SUBDOMAIN" ]; then
-            echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets or KB_DOMAIN / KB_SUBDOMAIN variables are not set. Run: mise run setup-cloudflare-secrets"
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$KB_DOMAIN" ] || [ -z "$KB_SUBDOMAIN" ] || [ -z "$KB_PAGES_PROJECT" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets or KB_DOMAIN / KB_SUBDOMAIN / KB_PAGES_PROJECT variables are not set. Run: mise run setup-cloudflare-secrets"
             exit 1
           fi
 

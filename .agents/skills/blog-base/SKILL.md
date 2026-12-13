@@ -1,6 +1,6 @@
 ---
 name: blog-base
-description: "Shared knowledge, specs, templates, and scripts for the blog-* writing skills of this repository's knowledge base (blog-intake, blog-plan, blog-write, blog-add-images, blog-write-migrate-from-confluence): what the knowledge base is for and how it differs from a blog, the document spec (folder tree under docs/source with category READMEs, plan.md and resources/ excluded from the build, front matter doc_id / description / tags / created_at / updated_at, the site's language (ASCII punctuation in Chinese), tone, MyST body rules, the build-time AI Reader link, optional images, checklist), the document lifecycle and writing process, and blog_utils.py for creating, finding, searching and checking documents. Load it to answer questions about writing in the knowledge base or before any blog-* invoker."
+description: "Shared knowledge, specs, templates, and scripts for the blog-* writing skills of this repository's knowledge base (blog-intake, blog-plan, blog-write, blog-add-images): what the knowledge base is for and how it differs from a blog, the document spec (folder tree under docs/source with category READMEs, plan.md and resources/ excluded from the build, front matter doc_id / description / tags / created_at / updated_at, the site's language (ASCII punctuation in Chinese), tone, MyST body rules, the build-time AI Reader link, optional images, checklist), the document lifecycle and writing process, and blog_utils.py for creating, finding, searching and checking documents. Load it to answer questions about writing in the knowledge base or before any blog-* invoker."
 ---
 
 # blog-base
@@ -86,7 +86,6 @@ python3 .agents/skills/blog-base/scripts/blog_utils.py check [--doc_id <doc_id> 
 | `blog-plan` | 陪作者理思路, 问背景, 边聊边写 `plan.md` | `03-workflow/01`, `02`, `01-strategy/01`, `02-spec/01`, `03`, `05`, `06` |
 | `blog-write` | 主力写作: 按 plan 和素材写 `README.md` 正文; 或把已有粗稿改成规范稿 | `03-workflow/01`, `02`, `01-strategy/01`, `02-spec/01` 到 `07`, `09` |
 | `blog-add-images` | 作者要求时配图: 封面和章节图, 嵌入正文, 压缩. 生图只在 Antigravity | `02-spec/01`, `07`, `08`, 外加 `editorial-ink-art`, `pypi-imgsqueeze` |
-| `blog-write-migrate-from-confluence` | 把 Confluence 页面 (`.md`) 迁成一篇有头有尾的文章: 存原稿, 问背景, 写 plan, 改写 | `03-workflow/01`, `02`, `01-strategy/01`, `02-spec/01` 到 `07`, `09` |
 
 所有 invoker 都用 `scripts/blog_utils.py`.
 

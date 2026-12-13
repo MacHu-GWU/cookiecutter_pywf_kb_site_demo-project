@@ -1,6 +1,6 @@
 ---
 name: blog-write
-description: "Main writer for this repository's knowledge base: write the body of a document (docs/source/.../README.md, MyST Markdown) in the author's own voice from its plan.md and resources/, as a complete article with background, judgement and an ending rather than a summary or runbook; or turn an existing rough body into a finished one; then fix description, tags and updated_at and run the checks. Use when the author says 写正文, 写这篇, 起草, draft, 开始写, 按我的风格改一下, 打磨, 帮我改这篇, for a knowledge base document. For a Confluence page use blog-write-migrate-from-confluence instead."
+description: "Main writer for this repository's knowledge base: write the body of a document (docs/source/.../README.md, MyST Markdown) in the author's own voice from its plan.md and resources/, as a complete article with background, judgement and an ending rather than a summary or runbook; or turn an existing rough body into a finished one; then fix description, tags and updated_at and run the checks. Use when the author says 写正文, 写这篇, 起草, draft, 开始写, 按我的风格改一下, 打磨, 帮我改这篇, for a knowledge base document."
 ---
 
 > Usage: `/blog-write <doc_id 或文档目录>`
@@ -34,8 +34,6 @@ description: "Main writer for this repository's knowledge base: write the body o
 ```bash
 python3 .agents/skills/blog-base/scripts/blog_utils.py get --doc_id <doc_id>
 ```
-
-作者给的是一份 Confluence 页面: 改用 `blog-write-migrate-from-confluence`.
 
 看 `README.md` 的 H1 下面有没有正文:
 
