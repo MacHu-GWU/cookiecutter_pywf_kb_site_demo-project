@@ -1,5 +1,5 @@
 
-.. image:: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/actions/workflows/main.yml/badge.svg
+.. image:: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/actions/workflows/deploy-doc.yml/badge.svg
     :target: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/actions?query=workflow:DeployDocs
 
 .. image:: https://img.shields.io/badge/✍️_Release_History!--None.svg?style=social&logo=github
@@ -10,23 +10,11 @@
 
 ------
 
-.. image:: https://img.shields.io/badge/Link-Docs-blue.svg
-    :target: https://kb-demo.sanhe.me/
-
-.. image:: https://img.shields.io/badge/Link-Install-blue.svg
-    :target: `install`_
-
 .. image:: https://img.shields.io/badge/Link-GitHub-blue.svg
     :target: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project
 
 .. image:: https://img.shields.io/badge/Link-Submit_Issue-blue.svg
     :target: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/issues
-
-.. image:: https://img.shields.io/badge/Link-Request_Feature-blue.svg
-    :target: https://github.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/issues
-
-.. image:: https://img.shields.io/badge/Link-Download-blue.svg
-    :target: https://pypi.org/pypi/cookiecutter-pywf-kb-site-demo#files
 
 
 Welcome to ``cookiecutter_pywf_kb_site_demo`` Documentation
