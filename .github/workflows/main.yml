@@ -17,6 +17,10 @@ on:
 #    branches: ["main"]
   workflow_dispatch: # Allows you to manually trigger the workflow from the GitHub UI
 
+# Least privilege for the GITHUB_TOKEN: the jobs only read the repository.
+permissions:
+  contents: read
+
 # ------------------------------------------------------------------------------
 # Custom workflow level variables
 # ------------------------------------------------------------------------------
@@ -54,15 +58,17 @@ jobs:
             python-version: 2.7
     steps:
       # Check out the repository code to the runner
-      - uses: "actions/checkout@v7" # https://github.com/marketplace/actions/checkout
+      - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1, https://github.com/marketplace/actions/checkout
+        with:
+          persist-credentials: false # no GITHUB_TOKEN left in .git/config
       # Setup Python with the specified version from the matrix
-      - uses: "actions/setup-python@v7" # https://github.com/marketplace/actions/setup-python
+      - uses: "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0" # v7.1.0, https://github.com/marketplace/actions/setup-python
         id: setup-python
         with:
           python-version: "${{ matrix.python-version }}"
       # Install uv - fast Python package installer
       - name: "Install uv"
-        uses: "astral-sh/setup-uv@v10.3.0" # https://github.com/marketplace/actions/setup-uv (no floating major tag, pin the full version)
+        uses: "astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884" # v10.3.0, https://github.com/marketplace/actions/setup-uv
         with:
           # The next step caches the whole .venv, so uv's own download cache is redundant.
           # With both on, reruns warn "Unable to reserve cache ... another job may be creating this cache".
@@ -72,7 +78,7 @@ jobs:
       # value (3.13): a .venv points at its interpreter's path, and when the runner image ships a new
       # patch release, a venv cached under the old patch is broken ("linked to non-existent Python interpreter").
       - name: "Cache venv"
-        uses: "actions/cache@v6"
+        uses: "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9" # v6.1.0
         id: cache-venv
         with:
           path: .venv
@@ -91,7 +97,7 @@ jobs:
       # copy the upload token, and create an CODECOV_TOKEN env var in GitHub actions secret
       - name: "Upload coverage to Codecov"
         if: "contains(env.USING_COVERAGE, matrix.python-version)"
-        uses: "codecov/codecov-action@v7" # https://github.com/marketplace/actions/codecov
+        uses: "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5" # v7.1.1, https://github.com/marketplace/actions/codecov
         with:
           token: ${{ secrets.CODECOV_TOKEN }} # Authentication token from repository secrets
           slug: ${{ github.repository }} # Repository identifier

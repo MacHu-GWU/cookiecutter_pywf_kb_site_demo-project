@@ -21,7 +21,7 @@ CLOUDFLARE_API_TOKEN = "{{ env.CLOUDFLARE_API_TOKEN | default(value=exec(command
 # above; "pages.dev" means no custom domain (https://<KB_SUBDOMAIN>.pages.dev,
 # and then KB_SUBDOMAIN must equal KB_PAGES_PROJECT).
 KB_DOMAIN = "sanhe.me"
-KB_SUBDOMAIN = "kb-demo"
+KB_SUBDOMAIN = "cookiecutter-pywf-kb-site-demo"
 # The Cloudflare Pages project (deploy-doc.sh creates it on the first deploy);
 # its default address is https://<KB_PAGES_PROJECT>.pages.dev.
 KB_PAGES_PROJECT = "cookiecutter-pywf-kb-site-demo"

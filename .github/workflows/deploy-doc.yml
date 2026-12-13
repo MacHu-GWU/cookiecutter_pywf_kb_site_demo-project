@@ -40,9 +40,10 @@ concurrency:
   group: deploy-doc
   cancel-in-progress: true
 
+# The Cloudflare secrets are NOT set here: a workflow-level env reaches every
+# step, including npm install scripts, the Sphinx build (conf.py and every
+# extension) and third-party actions. Only the two steps that need them get them.
 env:
-  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
   KB_DOMAIN: ${{ vars.KB_DOMAIN }}
   KB_SUBDOMAIN: ${{ vars.KB_SUBDOMAIN }}
   KB_PAGES_PROJECT: ${{ vars.KB_PAGES_PROJECT }}
@@ -56,9 +57,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # no GITHUB_TOKEN left in .git/config
 
       - name: Check Cloudflare secrets and site variables
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$KB_DOMAIN" ] || [ -z "$KB_SUBDOMAIN" ] || [ -z "$KB_PAGES_PROJECT" ]; then
             echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets or KB_DOMAIN / KB_SUBDOMAIN / KB_PAGES_PROJECT variables are not set. Run: mise run setup-cloudflare-secrets"
@@ -68,19 +74,19 @@ jobs:
       # --- Tools --------------------------------------------------------------
 
       - name: Setup Python 3.12
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         id: setup-python
         with:
           python-version: "3.12" # Must match mise.toml `python = "3.12"`
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.3.0 # no floating major tag, pin the full version
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
         with:
           # The .venv cache below makes uv's own cache redundant.
           enable-cache: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         id: setup-node
         with:
           node-version: "24.15.0" # Must match mise.toml `node = "24.15.0"`
@@ -90,7 +96,7 @@ jobs:
       # The key uses the FULL Python version (e.g. 3.12.13): a .venv points at its
       # interpreter's path. The "doc" prefix keeps it apart from main.yml's test venv.
       - name: Cache .venv
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .venv
           key: venv-doc-${{ runner.os }}-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('uv.lock') }}
@@ -98,7 +104,7 @@ jobs:
       # Same idea as the .venv cache: the installed tree, keyed on the lockfile.
       # The node version is in the key because packages may ship native binaries.
       - name: Cache node_modules
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-node-modules
         with:
           path: node_modules
@@ -118,4 +124,7 @@ jobs:
         run: sh .mise/tasks/build-doc.sh
 
       - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: sh .mise/tasks/deploy-doc.sh

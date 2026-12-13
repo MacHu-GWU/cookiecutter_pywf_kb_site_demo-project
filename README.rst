@@ -19,7 +19,7 @@
 
 Welcome to ``cookiecutter_pywf_kb_site_demo`` Documentation
 ==============================================================================
-.. image:: https://kb-demo.sanhe.me/_static/cookiecutter_pywf_kb_site_demo-logo.png
-    :target: https://kb-demo.sanhe.me/
+.. image:: https://raw.githubusercontent.com/MacHu-GWU/cookiecutter_pywf_kb_site_demo-project/main/docs/source/_static/cookiecutter_pywf_kb_site_demo-logo.png
+    :target: https://cookiecutter-pywf-kb-site-demo.sanhe.me/
 
-A knowledge base site: Sphinx + furo + MyST Markdown + MyST-NB notebooks, one folder per document, documents linked by a stable random ``doc_id``, plain-text sources and ``llms.txt`` for AI agents, Pagefind search, deployed to Cloudflare Pages by GitHub Actions. The site: https://kb-demo.sanhe.me/
+A knowledge base site: Sphinx + furo + MyST Markdown + MyST-NB notebooks, one folder per document, documents linked by a stable random ``doc_id``, plain-text sources and ``llms.txt`` for AI agents, Pagefind search, deployed to Cloudflare Pages by GitHub Actions. The site: https://cookiecutter-pywf-kb-site-demo.sanhe.me/
