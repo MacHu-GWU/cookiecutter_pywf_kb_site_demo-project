@@ -25,10 +25,22 @@ x.y.z (Backlog)
 - **Three site values:** a new ``KB_PAGES_PROJECT`` in ``mise.toml`` names the Cloudflare Pages project, so the site's hostname (``KB_SUBDOMAIN``) no longer has to be the project name; ``deploy-doc.sh`` deploys to ``KB_PAGES_PROJECT``, the deploy workflow reads it as a GitHub Actions variable, and ``mise run setup-cloudflare-secrets`` copies it there with the other two
 - ``deploy-doc.sh`` stops with a clear error when ``KB_DOMAIN`` is ``pages.dev`` and ``KB_SUBDOMAIN`` differs from ``KB_PAGES_PROJECT``, since the site URL would then point to the wrong address
 
+**Minor Improvements**
+
+- **CI secrets reach only the steps that use them:** the deploy workflow no longer sets ``CLOUDFLARE_API_TOKEN`` and ``CLOUDFLARE_ACCOUNT_ID`` for the whole workflow, only for its secret check and its deploy step, so npm install scripts, the Sphinx build and third-party actions never see the Cloudflare token
+- Every GitHub Action in ``deploy-doc.yml`` and ``main.yml`` is pinned to a commit SHA, with its version in a comment, so a moved tag cannot change what CI runs
+- ``actions/checkout`` runs with ``persist-credentials: false``, and ``main.yml`` gets a read-only ``GITHUB_TOKEN`` (``permissions: contents: read``)
+- The deploy workflow is named ``DeployDocs``, and the README's status badge shows that workflow
+- The ``sphinx-myst-kb-site`` skill's example ``deploy-doc.yml`` gets the same hardening
+
+**Bugfixes**
+
+- The README no longer shows a docutils error: the Install and Download badges pointed to a removed section and to PyPI, and are gone along with the PyPI badges and install instructions; the logo loads from GitHub, so it shows before the site is live
+
 **Miscellaneous**
 
 - The ``blog-write-migrate-from-confluence`` skill is removed, from ``.claude/skills/`` and ``.agents/skills/``; a pasted Confluence page is collected by ``blog-intake`` as ``source_type: "confluence"`` and written up with ``blog-write``
-- The demo site moves to ``https://kb-demo.sanhe.me``
+- The demo site stays at ``https://cookiecutter-pywf-kb-site-demo.sanhe.me``, the custom domain attached to its Cloudflare Pages project
 
 
 1.0.0 (2026-11-22)
